@@ -1,9 +1,16 @@
-<div style="padding: 20px;">
-  <h2>User Management</h2>
+<div class="list-container">
+  <h2 class="header">User Management</h2>
 
-  <button (click)="createUser()">Create User</button>
-  <div *ngIf="loading">Loading users...</div>
-  <table border="1" width="100%" style="margin-top: 20px; border-collapse: collapse;" *ngIf="!loading">
+  <button (click)="createUser()" class="btn btn-create">
+    + Create User
+  </button>
+
+  <div *ngIf="loading" class="loading">
+    ⏳ Loading users...
+  </div>
+
+  <table *ngIf="!loading">
+
     <thead>
     <tr>
       <th>ID</th>
@@ -15,20 +22,6 @@
     </tr>
     </thead>
 
-<!--    <tbody>-->
-<!--    <tr *ngFor="let user of users; trackBy: trackById">-->
-<!--      <td>{{ user.id }}</td>-->
-<!--      <td>{{ user.firstName }}</td>-->
-<!--      <td>{{ user.lastName }}</td>-->
-<!--      <td>{{ user.email }}</td>-->
-<!--      <td>{{ user.note }}</td>-->
-<!--      <td>-->
-<!--        <button (click)="editUser(user.id!)">Edit</button>-->
-<!--        <button (click)="deleteUser(user.id!)">Delete</button>-->
-<!--      </td>-->
-<!--    </tr>-->
-<!--    </tbody>-->
-
     <tbody *ngIf="users.length > 0; else noData">
     <tr *ngFor="let user of users; trackBy: trackById">
       <td>{{ user.id }}</td>
@@ -37,16 +30,23 @@
       <td>{{ user.email }}</td>
       <td>{{ user.note }}</td>
       <td>
-        <button (click)="editUser(user.id!)">Edit</button>
-        <button (click)="deleteUser(user.id!)">Delete</button>
+        <button (click)="editUser(user.id!)" class="btn btn-edit">
+          Edit
+        </button>
+        <button (click)="deleteUser(user.id!)" class="btn btn-delete">
+          Delete
+        </button>
       </td>
     </tr>
     </tbody>
 
     <ng-template #noData>
       <tr>
-        <td colspan="6">No users found</td>
+        <td colspan="6" class="no-data">
+          No users found
+        </td>
       </tr>
     </ng-template>
+
   </table>
 </div>
