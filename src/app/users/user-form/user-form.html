@@ -1,0 +1,51 @@
+<div style="padding: 20px;">
+  <h2>{{ isEditMode ? 'Edit User' : 'Create User' }}</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+    <div>
+      <label>First Name</label><br>
+      <input formControlName="firstName">
+      <div style="color: red;"
+           *ngIf="(userForm.get('firstName')?.touched && userForm.get('firstName')?.invalid)
+                  || errorMessages.firstName">
+        {{ errorMessages.firstName || 'First name is required' }}
+      </div>
+    </div>
+
+    <div>
+      <label>Last Name</label><br>
+      <input formControlName="lastName">
+      <div style="color: red;"
+           *ngIf="(userForm.get('lastName')?.touched && userForm.get('lastName')?.invalid)
+                  || errorMessages.lastName">
+        {{ errorMessages.lastName || 'Last name is required' }}
+      </div>
+    </div>
+
+    <div>
+      <label>Email</label><br>
+      <input formControlName="email">
+      <div style="color: red;"
+           *ngIf="(userForm.get('email')?.touched && userForm.get('email')?.invalid)
+                  || errorMessages.email">
+        {{ errorMessages.email || 'Valid email is required' }}
+      </div>
+    </div>
+
+    <div>
+      <label>Note</label><br>
+      <textarea formControlName="note"></textarea>
+    </div>
+
+    <br>
+
+    <button type="submit" [disabled]="userForm.invalid">
+      {{ isEditMode ? 'Update' : 'Create' }}
+    </button>
+
+    <button type="button" (click)="goBack()">
+      Cancel
+    </button>
+  </form>
+</div>
