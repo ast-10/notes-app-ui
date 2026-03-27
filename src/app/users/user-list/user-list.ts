@@ -13,6 +13,7 @@ import { ChangeDetectorRef } from '@angular/core';
 })
 export class UserListComponent implements OnInit {
   users: User[] = [];
+  loading = false;
 
   constructor(
     private userService: UserService,
@@ -25,10 +26,18 @@ export class UserListComponent implements OnInit {
   }
 
   loadUsers() {
-    this.userService.getUsers().subscribe((data) => {
-      console.log('Users:', data);
-      this.users = data;
-      this.cdr.detectChanges();
+    this.loading = true;
+
+    this.userService.getUsers().subscribe({
+      next: (data) => {
+        this.users = data;
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
     });
   }
 

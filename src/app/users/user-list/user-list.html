@@ -2,8 +2,8 @@
   <h2>User Management</h2>
 
   <button (click)="createUser()">Create User</button>
-
-  <table border="1" width="100%" style="margin-top: 20px;">
+  <div *ngIf="loading">Loading users...</div>
+  <table border="1" width="100%" style="margin-top: 20px; border-collapse: collapse;" *ngIf="!loading">
     <thead>
     <tr>
       <th>ID</th>
