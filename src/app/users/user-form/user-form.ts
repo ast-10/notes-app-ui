@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { UserService } from '../user';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-user-form',
@@ -22,6 +23,7 @@ export class UserFormComponent implements OnInit {
     private userService: UserService,
     private route: ActivatedRoute,
     private router: Router,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -56,9 +58,16 @@ export class UserFormComponent implements OnInit {
       next: () => {
         this.router.navigate(['/']);
       },
+
       error: (err) => {
         if (err.status === 400) {
-          this.errorMessages = err.error; // backend validation errors
+          if (err.error.errors) {
+            this.errorMessages = err.error.errors;
+          } else if (err.error.message) {
+            this.errorMessages = { email: err.error.message };
+          }
+          this.userForm.get('email')?.markAsTouched();
+          this.cdr.detectChanges();
         } else {
           console.error('Unexpected error:', err);
         }
